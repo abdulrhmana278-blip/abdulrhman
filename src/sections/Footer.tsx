@@ -68,7 +68,7 @@ export default function Footer() {
   };
 
   const socialLinks = [
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/abdulrhman-amr-a246353b9', label: 'LinkedIn' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/abdulrhman-amr-4a818644b', label: 'LinkedIn' },
     { icon: Github, href: 'https://github.com/abdulrhmana278-blip', label: 'GitHub' },
     { icon: Mail, href: 'mailto:abdulrhmana278@gmail.com', label: 'Gmail' },
     { icon: AtSign, href: 'mailto:abdulrhmanamr@outlook.sa', label: 'Outlook' },

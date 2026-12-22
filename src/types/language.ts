@@ -41,7 +41,7 @@ export const translations = {
     },
     projects: {
       title: 'أعمالي',
-      subtitle: 'وكلاء وأنظمة ذكية بنيتها',
+      subtitle: 'وكلاء وأنظمة وأدوات بنيتها، والمنشور منها تقدر تفتحه',
       items: {
         argus: {
           title: 'Argus AI',
@@ -72,6 +72,79 @@ export const translations = {
           title: 'Pharm AI',
           description:
             'مساعد صيدلي يراقب المبيعات وحركة المخزون ويقدم تقارير دورية، مدعوم بقاعدة بيانات واسعة للأدوية وموادها واستخداماتها.',
+        },
+        rscholar: {
+          title: 'rscholar',
+          description:
+            'نظام متعدد الوكلاء لمراجعة الأدبيات العلمية بـPython من غير مكتبات خارجية. كل اقتباس لازم يتلاقى حرفيًا في المصدر، وكل رقم في المسودة لازم يكون في نص مسترجع، وفيه بوابة موافقة بشرية.',
+        },
+        khatbench: {
+          title: 'KhatBench',
+          description:
+            'بنشمارك من ١٠٠ سؤال اختيار من متعدد في الخط العربي، منشور على Kaggle بلوحة نتائج عامة، ومعه ورقة بـDOI على Zenodo.',
+        },
+        vetpy: {
+          title: 'vetpy',
+          description:
+            'أداة سطر أوامر بتفحص مشاريع Python وتطبع الأخطاء على طريقة مترجم Rust. منشورة على PyPI.',
+        },
+        linez: {
+          title: 'linez',
+          description:
+            'أداة بتعد أسطر الكود والتعليقات والفراغات لكل لغة أو مجلد، مبنية للترمنال على الموبايل. منشورة على PyPI.',
+        },
+        minivecdb: {
+          title: 'MiniVecDB',
+          description:
+            'قاعدة بيانات متجهات مدمجة مكتوبة بـRust، بتشتغل جوه التطبيق من غير سيرفر. لسه مش منشورة.',
+        },
+        agentwatch: {
+          title: 'Agent-watch',
+          description:
+            'بوابة تحكم للوكلاء: كل فعل حساس بيقف لحد ما إنسان يوافق، مع سجل كامل لمين وافق وامتى وليه، وسياسات بتحدد الخطير من غيره. لسه مش منشورة.',
+        },
+      },
+      publishedTitle: 'نماذج وبيانات وأوراق منشورة',
+      published: {
+        modelArabic: {
+          label: 'Arabic LoRA — Qwen2.5-1.5B',
+          desc: 'إضافة LoRA على Qwen2.5-1.5B للتدريب على النحو والصرف واللغة العربية.',
+        },
+        modelCalligraphyV2: {
+          label: 'Calligraphy LoRA v2',
+          desc: 'إضافة LoRA على Qwen2.5-1.5B للخط العربي، النسخة الثانية.',
+        },
+        modelCalligraphyOrnament: {
+          label: 'Calligraphy & Ornament LoRA',
+          desc: 'إضافة LoRA على Qwen2.5-1.5B للخط العربي والزخرفة الإسلامية، تجريبية.',
+        },
+        dsArabicMultitask: {
+          label: 'Arabic Multitask Dataset',
+          desc: 'مجموعة بيانات عربية متعددة المهام: نحو وصرف وإعراب وإملاء ومرادفات وتشكيل وفهم مقروء. نسخة أولية.',
+        },
+        dsDialects: {
+          label: 'Arabic Dialects Dataset',
+          desc: 'مجموعة بيانات للهجات العربية: تصنيف اللهجة، وأزواج متوازية، وتحليل المشاعر. نسخة أولية.',
+        },
+        dsCalligraphyOrnament: {
+          label: 'Calligraphy & Ornament Dataset',
+          desc: 'مجموعة بيانات متعددة الوسائط للخط العربي والزخرفة. نسخة أولية.',
+        },
+        dsHeritage: {
+          label: 'Islamic Heritage Dataset',
+          desc: 'مجموعة بيانات في التراث الإسلامي والعمارة الإسلامية. نسخة أولية.',
+        },
+        dsElrfaiImages: {
+          label: 'Calligraphy Images — Elrfai',
+          desc: '١٦٦ صورة خط للخطاط محمد الرفاعي، منشورة كمجموعة صور.',
+        },
+        dsHospitalPharma: {
+          label: 'Hospital Pharma Data',
+          desc: 'بيانات يومية لحركة صيدلية مستشفى على Kaggle.',
+        },
+        paperKhatBench: {
+          label: 'KhatBench Paper (DOI)',
+          desc: 'ورقة KhatBench على Zenodo بـDOI ثابت، أول عمل قابل للاستشهاد.',
         },
       },
     },
@@ -157,7 +230,7 @@ export const translations = {
     },
     projects: {
       title: 'My Work',
-      subtitle: 'Agents and intelligent systems I have built',
+      subtitle: 'Agents, systems and tools I built, and the published ones are open to check',
       items: {
         argus: {
           title: 'Argus AI',
@@ -188,6 +261,79 @@ export const translations = {
           title: 'Pharm AI',
           description:
             'A pharmacist assistant monitoring sales and stock movement with periodic reports, backed by an extensive database of drugs, their materials, and uses.',
+        },
+        rscholar: {
+          title: 'rscholar',
+          description:
+            'A multi-agent system for academic literature review in pure Python, no dependencies. Every quote must appear verbatim in a source, every number in the draft must be in retrieved text, and a human approval gate runs before execution.',
+        },
+        khatbench: {
+          title: 'KhatBench',
+          description:
+            'A 100-item multiple-choice benchmark for Arabic calligraphy, published on Kaggle with a public leaderboard, plus a paper with a DOI on Zenodo.',
+        },
+        vetpy: {
+          title: 'vetpy',
+          description:
+            'A command-line checker for Python projects that prints errors the way the Rust compiler does. Published on PyPI.',
+        },
+        linez: {
+          title: 'linez',
+          description:
+            'A CLI that counts code, comment and blank lines per language, folder or file, built for the terminal on a phone. Published on PyPI.',
+        },
+        minivecdb: {
+          title: 'MiniVecDB',
+          description:
+            'An embedded vector database written in Rust that runs inside the application with no server. Not published yet.',
+        },
+        agentwatch: {
+          title: 'Agent-watch',
+          description:
+            'A control gate for agents: every sensitive action pauses until a human approves it, with a full audit trail of who approved, when and why, and policies that decide what counts as sensitive. Not published yet.',
+        },
+      },
+      publishedTitle: 'Published models, datasets and papers',
+      published: {
+        modelArabic: {
+          label: 'Arabic LoRA — Qwen2.5-1.5B',
+          desc: 'A LoRA adapter on Qwen2.5-1.5B trained for Arabic grammar, morphology and language.',
+        },
+        modelCalligraphyV2: {
+          label: 'Calligraphy LoRA v2',
+          desc: 'A LoRA adapter on Qwen2.5-1.5B for Arabic calligraphy, second version.',
+        },
+        modelCalligraphyOrnament: {
+          label: 'Calligraphy & Ornament LoRA',
+          desc: 'An experimental LoRA adapter on Qwen2.5-1.5B for Arabic calligraphy and Islamic ornament.',
+        },
+        dsArabicMultitask: {
+          label: 'Arabic Multitask Dataset',
+          desc: 'A multi-task Arabic dataset: grammar, morphology, parsing, spelling, synonyms, diacritics and reading comprehension. Early version.',
+        },
+        dsDialects: {
+          label: 'Arabic Dialects Dataset',
+          desc: 'An Arabic dialects dataset: dialect classification, parallel pairs and sentiment. Early version.',
+        },
+        dsCalligraphyOrnament: {
+          label: 'Calligraphy & Ornament Dataset',
+          desc: 'A multimodal dataset for Arabic calligraphy and ornament. Early version.',
+        },
+        dsHeritage: {
+          label: 'Islamic Heritage Dataset',
+          desc: 'A dataset on Islamic heritage and Islamic architecture. Early version.',
+        },
+        dsElrfaiImages: {
+          label: 'Calligraphy Images — Elrfai',
+          desc: '166 calligraphy images by the calligrapher Mohammed Elrfai, published as an image set.',
+        },
+        dsHospitalPharma: {
+          label: 'Hospital Pharma Data',
+          desc: 'Daily hospital pharmacy activity data on Kaggle.',
+        },
+        paperKhatBench: {
+          label: 'KhatBench Paper (DOI)',
+          desc: 'The KhatBench paper on Zenodo with a permanent DOI, the first citable work.',
         },
       },
     },

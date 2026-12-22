@@ -6,6 +6,12 @@ import {
   MessageCircle,
   Type,
   Pill,
+  BookOpen,
+  Trophy,
+  Terminal,
+  ListOrdered,
+  Database,
+  ShieldCheck,
   ArrowUpRight,
   Github,
 } from 'lucide-react';
@@ -16,6 +22,12 @@ interface Project {
   color: string;
   tags: string[];
   link?: string;
+  linkLabel?: string;
+}
+
+interface PublishedItem {
+  key: string;
+  url: string;
 }
 
 export default function Projects() {
@@ -23,15 +35,41 @@ export default function Projects() {
 
   const projects: Project[] = [
     {
+      key: 'rscholar',
+      icon: BookOpen,
+      color: 'from-purple-500 to-indigo-600',
+      tags: ['Multi-Agent', 'RAG', 'Python Stdlib', 'Apache-2.0'],
+      link: 'https://github.com/abdulrhmana278-blip/rscholar',
+      linkLabel: 'GitHub',
+    },
+    {
+      key: 'khatbench',
+      icon: Trophy,
+      color: 'from-amber-500 to-orange-600',
+      tags: ['Benchmark', 'Kaggle', 'DOI', 'Calligraphy'],
+      link: 'https://www.kaggle.com/benchmarks/abdulrhmanamr47/arabic-calligraphy-benchmark-v1',
+      linkLabel: 'Kaggle',
+    },
+    {
+      key: 'vetpy',
+      icon: Terminal,
+      color: 'from-emerald-500 to-teal-600',
+      tags: ['CLI', 'Python', 'PyPI', 'MIT'],
+      link: 'https://pypi.org/project/vetpy/',
+      linkLabel: 'PyPI',
+    },
+    {
+      key: 'linez',
+      icon: ListOrdered,
+      color: 'from-sky-500 to-cyan-600',
+      tags: ['CLI', 'Termux', 'PyPI', 'MIT'],
+      link: 'https://pypi.org/project/linez/',
+      linkLabel: 'PyPI',
+    },
+    {
       key: 'argus',
       icon: Bot,
       color: 'from-purple-500 to-purple-600',
-      tags: ['Multi-Agent', 'Python', 'LangChain'],
-    },
-    {
-      key: 'vira',
-      icon: Building2,
-      color: 'from-cyan-500 to-blue-600',
       tags: ['Multi-Agent', 'Python', 'LangChain'],
     },
     {
@@ -39,6 +77,12 @@ export default function Projects() {
       icon: Feather,
       color: 'from-pink-500 to-rose-600',
       tags: ['Multi-Agent', 'RAG', 'Embeddings', 'Vector DB'],
+    },
+    {
+      key: 'vira',
+      icon: Building2,
+      color: 'from-cyan-500 to-blue-600',
+      tags: ['Multi-Agent', 'Python', 'LangChain'],
     },
     {
       key: 'stok',
@@ -57,6 +101,61 @@ export default function Projects() {
       icon: Pill,
       color: 'from-cyan-500 to-purple-600',
       tags: ['Multi-Agent', 'RAG', 'Vector DB'],
+    },
+    {
+      key: 'minivecdb',
+      icon: Database,
+      color: 'from-orange-500 to-red-600',
+      tags: ['Rust', 'Vector DB', 'Embedded'],
+    },
+    {
+      key: 'agentwatch',
+      icon: ShieldCheck,
+      color: 'from-indigo-500 to-purple-600',
+      tags: ['HITL', 'Guardrails', 'Python', 'FastAPI'],
+    },
+  ];
+
+  const published: PublishedItem[] = [
+    {
+      key: 'modelArabic',
+      url: 'https://huggingface.co/Abdulrhman472001/qwen2.5-1.5b-arabic-language-lora',
+    },
+    {
+      key: 'modelCalligraphyV2',
+      url: 'https://huggingface.co/Abdulrhman472001/qwen2.5-1.5b-calligraphy-lora-v2',
+    },
+    {
+      key: 'modelCalligraphyOrnament',
+      url: 'https://huggingface.co/Abdulrhman472001/qwen2.5-1.5b-calligraphy-ornament-lora',
+    },
+    {
+      key: 'dsArabicMultitask',
+      url: 'https://huggingface.co/Abdulrhman472001/arabic-language-multitask-dataset',
+    },
+    {
+      key: 'dsDialects',
+      url: 'https://huggingface.co/Abdulrhman472001/Multi-Task-Arabic-Dialects-Dataset',
+    },
+    {
+      key: 'dsCalligraphyOrnament',
+      url: 'https://huggingface.co/Abdulrhman472001/arabic-calligraphy-ornament-multimodal-dataset',
+    },
+    {
+      key: 'dsHeritage',
+      url: 'https://huggingface.co/Abdulrhman472001/islamic-heritage-archaeology-dataset',
+    },
+    {
+      key: 'dsElrfaiImages',
+      url: 'https://huggingface.co/Abdulrhman472001/image-calligraphy-mohammed-elrfai',
+    },
+    {
+      key: 'dsHospitalPharma',
+      url: 'https://www.kaggle.com/datasets/abdulrhmanamr47/hospital-pharma',
+    },
+    {
+      key: 'paperKhatBench',
+      url: 'https://zenodo.org/records/25054403',
     },
   ];
 
@@ -83,13 +182,14 @@ export default function Projects() {
             const Icon = project.icon;
             const title = t(`projects.items.${project.key}.title`) as string;
             const description = t(`projects.items.${project.key}.description`) as string;
+            const isRepo = project.link?.includes('github.com') ?? false;
 
             return (
               <div
                 key={project.key}
                 data-aos="fade-up"
                 data-aos-delay={(index % 3) * 100}
-                className="group relative"
+                className="group relative h-full"
               >
                 <div className="relative h-full glass rounded-3xl p-8 card-hover overflow-hidden">
                   {/* Gradient Border Effect */}
@@ -128,8 +228,10 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 text-purple-400 hover:text-purple-300 transition-colors"
                     >
-                      <Github className="w-4 h-4" />
-                      <span className="text-sm font-medium">GitHub</span>
+                      {isRepo && <Github className="w-4 h-4" />}
+                      <span className="text-sm font-medium">
+                        {project.linkLabel ?? 'GitHub'}
+                      </span>
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
                   )}
@@ -142,6 +244,28 @@ export default function Projects() {
               </div>
             );
           })}
+        </div>
+
+        {/* Published models, datasets and paper */}
+        <div className="mt-20" data-aos="fade-up">
+          <p className="text-center text-sm text-purple-400 mb-6">
+            {t('projects.publishedTitle') as string}
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {published.map((item) => (
+              <a
+                key={item.key}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t(`projects.published.${item.key}.desc`) as string}
+                className="group inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-gray-300 border border-white/10 hover:border-purple-500/40 hover:text-purple-300 transition-colors"
+              >
+                <span>{t(`projects.published.${item.key}.label`) as string}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
