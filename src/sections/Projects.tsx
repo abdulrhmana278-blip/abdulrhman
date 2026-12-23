@@ -131,23 +131,23 @@ export default function Projects() {
     },
     {
       key: 'dsArabicMultitask',
-      url: 'https://huggingface.co/Abdulrhman472001/arabic-language-multitask-dataset',
+      url: 'https://huggingface.co/datasets/Abdulrhman472001/arabic-language-multitask-dataset',
     },
     {
       key: 'dsDialects',
-      url: 'https://huggingface.co/Abdulrhman472001/Multi-Task-Arabic-Dialects-Dataset',
+      url: 'https://huggingface.co/datasets/Abdulrhman472001/Multi-Task-Arabic-Dialects-Dataset',
     },
     {
       key: 'dsCalligraphyOrnament',
-      url: 'https://huggingface.co/Abdulrhman472001/arabic-calligraphy-ornament-multimodal-dataset',
+      url: 'https://huggingface.co/datasets/Abdulrhman472001/arabic-calligraphy-ornament-multimodal-dataset',
     },
     {
       key: 'dsHeritage',
-      url: 'https://huggingface.co/Abdulrhman472001/islamic-heritage-archaeology-dataset',
+      url: 'https://huggingface.co/datasets/Abdulrhman472001/islamic-heritage-archaeology-dataset',
     },
     {
       key: 'dsElrfaiImages',
-      url: 'https://huggingface.co/Abdulrhman472001/image-calligraphy-mohammed-elrfai',
+      url: 'https://huggingface.co/datasets/Abdulrhman472001/image-calligraphy-mohammed-elrfai',
     },
     {
       key: 'dsHospitalPharma',
